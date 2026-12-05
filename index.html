@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
+<title>Орбита — задачи и AI</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--panel:#191e2b;--panel2:#202738;--line:#2b3447;--text:#f2f5fc;--muted:#929db2;--accent:#a394ff;--green:#73d6b1;--red:#ff8798;--shadow:0 18px 55px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#29234b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 28px));margin:24px auto 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#b3a5ff,#7061db);display:grid;place-items:center;color:#171329;font-size:23px;box-shadow:0 8px 26px #8c7bff35}.brand h1{font-size:19px;margin:0}.brand p{margin:0;color:var(--muted);font-size:11px}.head-actions{display:flex;align-items:center;gap:9px}.status{font-size:11px;color:var(--muted);max-width:145px;text-align:right}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650}.btn:hover{border-color:#7770bd}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171329}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.sm{padding:7px 10px;font-size:12px}
+.nav{display:flex;gap:6px;overflow:auto;padding:5px;background:#171c28;border:1px solid var(--line);border-radius:14px;margin-bottom:22px}.nav button{white-space:nowrap;flex:1;border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font-weight:650}.nav button.active{background:#373250;color:#eeeaff}
+.hero{margin:0 0 20px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--accent);font-weight:800;text-transform:uppercase}.hero h2{font-size:clamp(26px,5vw,36px);letter-spacing:-1px;margin:4px 0}.hero p{margin:0;color:var(--muted)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:#191e2bf2;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 5px;font-size:16px}.muted{color:var(--muted)}.small{font-size:12px}.field{width:100%;min-width:0;background:#111622;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a394ff20}.field::placeholder{color:#778197}textarea.field{resize:vertical;min-height:90px}
+.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#191e2bd9;border:1px solid var(--line);border-radius:14px;padding:13px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:23px}
+.progress{height:5px;background:#30384a;border-radius:20px;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green))}
+.task-form{display:grid;grid-template-columns:1fr 125px 145px auto;gap:8px}.filters{display:flex;gap:4px;background:#171c28;padding:4px;border-radius:11px}.filters button{border:0;background:none;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:12px}.filters button.active{background:#373250;color:white}.task-list{display:flex;flex-direction:column;gap:8px;margin-top:13px}.task{display:flex;gap:11px;align-items:center;background:#141a26;border:1px solid #293247;border-radius:12px;padding:12px}.check{width:19px;height:19px;accent-color:var(--green);flex:none}.taskmain{flex:1;min-width:0}.tasktitle{font-weight:600;overflow-wrap:anywhere}.task.done .tasktitle{text-decoration:line-through;color:#7f899d}.meta{font-size:10px;color:var(--muted);margin-top:3px}.tag{padding:2px 7px;border-radius:20px;background:#293246}.high{color:#ff9daa;background:#492936}.medium{color:#f4c77c;background:#443a2b}.low{color:#83d9bb;background:#203d39}.iconbtn{border:0;background:transparent;color:#9aa4b8;font-size:18px;padding:5px}.empty{text-align:center;padding:30px;color:var(--muted)}
+.model-toolbar{display:grid;grid-template-columns:1fr 180px auto;gap:9px;margin-bottom:12px}.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:520px;overflow:auto}.model{background:#141a26;border:1px solid #293247;border-radius:12px;padding:12px;cursor:pointer}.model.selected{border-color:var(--accent);background:#24213b}.model strong{display:block;overflow-wrap:anywhere;font-size:13px}.model small{color:var(--muted)}.pill{display:inline-block;font-size:10px;color:#c9c0ff;background:#34304f;border-radius:20px;padding:2px 7px;margin:5px 4px 0 0}
+.chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}.chatbox{display:flex;flex-direction:column;min-height:540px}.messages{flex:1;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:510px;padding:3px}.msg{max-width:92%;padding:11px 13px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#393454}.msg.ai{align-self:flex-start;background:#222b3b;border:1px solid #303a50}.msg .who{font-size:10px;color:#b9afff;font-weight:750;margin-bottom:4px}.chat-compose{display:flex;gap:8px;margin-top:12px}.chat-compose textarea{min-height:48px;max-height:140px;resize:vertical}.side-model label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+.image-controls{display:grid;grid-template-columns:1fr 190px 130px;gap:9px}.image-result{margin-top:14px}.image-result img{max-width:100%;max-height:650px;display:block;border-radius:14px;border:1px solid var(--line)}.image-placeholder{border:1px dashed #46516a;border-radius:14px;padding:35px;text-align:center;color:var(--muted)}
+.notice{padding:11px 13px;border-radius:11px;background:#28243d;border:1px solid #49416e;color:#d9d2ff;font-size:12px;margin:10px 0}.error{background:#40252e;border-color:#71404d;color:#ffc2cb}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#293247;border:1px solid #46516a;border-radius:12px;padding:10px 14px;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:22px}
+@media(max-width:760px){.chat-layout{grid-template-columns:1fr}.side-model{order:-1}.model-toolbar{grid-template-columns:1fr 1fr}.model-toolbar button{grid-column:1/-1}.image-controls{grid-template-columns:1fr 1fr}.image-controls textarea{grid-column:1/-1}.task-form{grid-template-columns:1fr 1fr}.task-form .task-name{grid-column:1/-1}.task-form button{grid-column:1/-1}}
+@media(max-width:430px){.shell{width:calc(100% - 20px);margin-top:15px}.status{display:none}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.model-grid{grid-template-columns:1fr}.card{padding:13px}.nav button{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>Орбита</h1><p>Задачи и искусственный интеллект</p></div></div>
+ <div class="head-actions"><span class="status" id="status">Локальный режим</span><button class="btn sm" id="authBtn">Войти в Puter</button></div>
+</header>
+<nav class="nav" aria-label="Разделы">
+ <button class="active" data-page="tasks">✓ Задачи</button>
+ <button data-page="chat">✧ AI-чат</button>
+ <button data-page="models">▦ Модели</button>
+ <button data-page="images">▧ Изображения</button>
+</nav>
+
+<section class="page active" id="page-tasks">
+ <div class="hero"><div class="eyebrow" id="today">ВАШ ДЕНЬ</div><h2>Планируй <span style="color:var(--accent)">важное.</span></h2><p>Все задачи — в одном месте.</p></div>
+ <div class="stats">
+  <div class="stat"><span>Всего задач</span><strong id="total">0</strong></div>
+  <div class="stat"><span>Выполнено</span><strong id="done">0</strong></div>
+  <div class="stat"><span>Прогресс</span><strong id="pct">0%</strong><div class="progress"><i id="bar"></i></div></div>
+ </div>
+ <div class="card">
+  <form class="task-form" id="taskForm">
+   <input class="field task-name" id="taskName" maxlength="140" placeholder="Что нужно сделать?" required>
+   <select class="field" id="priority"><option value="medium">Средний</option><option value="high">Высокий</option><option value="low">Низкий</option></select>
+   <input class="field" id="due" type="date" aria-label="Срок выполнения">
+   <button class="btn primary">＋ Добавить</button>
+  </form>
+  <div class="row between wrap" style="margin-top:20px">
+   <div class="filters"><button class="active" data-filter="all">Все</button><button data-filter="active">Активные</button><button data-filter="completed">Выполненные</button></div>
+   <select class="field" id="sort" style="width:auto;padding:7px;font-size:11px"><option value="created">Сначала новые</option><option value="due">По сроку</option><option value="priority">По приоритету</option></select>
+  </div>
+  <div class="task-list" id="taskList"></div>
+  <div class="row between" style="margin-top:14px"><span class="muted small" id="remaining">Пока нет задач</span><button class="btn sm" id="clearDone">Удалить выполненные</button></div>
+ </div>
+</section>
+
+<section class="page" id="page-models">
+ <div class="hero"><div class="eyebrow">КАТАЛОГ</div><h2>Выбери свою <span style="color:var(--accent)">модель.</span></h2><p>Список загружается из каталога Puter в реальном времени.</p></div>
+ <div class="card">
+  <div class="model-toolbar">
+   <input class="field" id="modelSearch" placeholder="Поиск модели...">
+   <select class="field" id="providerFilter"><option value="">Все провайдеры</option></select>
+   <button class="btn" id="refreshModels">↻ Обновить каталог</button>
+  </div>
+  <div class="row between wrap" style="margin-bottom:10px"><span class="muted small" id="modelCount">Каталог ещё не загружен</span><span class="muted small">Нажми на карточку, чтобы выбрать модель</span></div>
+  <div class="model-grid" id="modelGrid"><div class="empty">Нажми «Обновить каталог» после подключения Puter.</div></div>
+ </div>
+</section>
+
+<section class="page" id="page-chat">
+ <div class="hero"><div class="eyebrow">AI CHAT</div><h2>Общайся с <span style="color:var(--accent)">ИИ.</span></h2><p>Выбери модель и задай вопрос.</p></div>
+ <div class="chat-layout">
+  <div class="card chatbox">
+   <div class="row between"><strong>Диалог</strong><button class="btn sm" id="clearChat">Очистить</button></div>
+   <div class="notice">Ответы генерируются выбранной моделью через Puter.js. Доступность и стоимость зависят от модели и аккаунта.</div>
+   <div class="messages" id="messages"><div class="empty">Выбери модель справа и отправь первое сообщение.</div></div>
+   <form class="chat-compose" id="chatForm"><textarea class="field" id="chatInput" placeholder="Напиши сообщение..." rows="2" required></textarea><button class="btn primary" id="sendBtn">Отправить</button></form>
+  </div>
+  <aside class="card side-model">
+   <h3>Настройки чата</h3><label for="chatModel">Модель</label><select class="field" id="chatModel"><option value="">Сначала загрузи каталог</option></select>
+   <label for="systemPrompt">Инструкция для ИИ (необязательно)</label><textarea class="field" id="systemPrompt" placeholder="Например: отвечай кратко и на русском." rows="4"></textarea>
+   <p class="muted small">В одном диалоге история передаётся модели. Не отправляй пароли, адреса и другие личные данные.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="page" id="page-images">
+ <div class="hero"><div class="eyebrow">AI IMAGE STUDIO</div><h2>Создавай <span style="color:var(--accent)">изображения.</span></h2><p>Опиши картинку и выбери доступную модель генерации.</p></div>
+ <div class="card">
+  <label class="muted small" for="imagePrompt">Описание изображения</label>
+  <textarea class="field" id="imagePrompt" rows="4" placeholder="Например: уютный футуристический город на берегу моря на закате, цифровая иллюстрация..."></textarea>
+  <div class="image-controls" style="margin-top:10px">
+   <select class="field" id="imageModel"><option value="">Модель по умолчанию</option><option value="gpt-image-2.6-flare">GPT Image 2.6 Flare</option><option value="gemini-3.1-flash-image">Gemini 3.1 Flash Image</option><option value="gemini-3-pro-image">Gemini 3 Pro Image</option><option value="grok-imagine-image">Grok Imagine Image</option><option value="black-forest-labs/flux-schnell">FLUX Schnell</option></select>
+   <select class="field" id="imageRatio"><option value="1:1">Квадрат 1:1</option><option value="16:9">Широкий 16:9</option><option value="9:16">Вертикальный 9:16</option><option value="4:3">4:3</option></select>
+   <button class="btn primary" id="generateBtn">✧ Создать</button>
+  </div>
+  <div class="notice">Генерация изображений может расходовать лимиты или средства аккаунта Puter. Перед запуском проверь условия выбранной модели. Для проверки интерфейса можно использовать тестовый режим, если он поддерживается.</div>
+  <div class="image-result" id="imageResult"><div class="image-placeholder">Здесь появится созданное изображение.</div></div>
+ </div>
+</section>
+<footer>Орбита · <a href="https://developer.puter.com" target="_blank" rel="noopener" style="color:var(--accent)">Powered by Puter</a> · Каталог моделей предоставляется Puter</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), TASK_KEY='orbit_todo_tasks_v1';
+ let tasks=[],filter='all',signedIn=false,models=[],providers=[],selectedModel='',chatHistory=[],busy=false;
+ const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)};
+ const status=m=>$('status').textContent=m;
+ const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const hasPuter=()=>!!(window.puter&&puter.ai);
+ function switchPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='models'&&!models.length)loadModels();}
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+ function localSave(){try{localStorage.setItem(TASK_KEY,JSON.stringify(tasks))}catch(e){console.warn(e)}}
+ async function saveTasks(){localSave();if(signedIn&&hasPuter()){try{await puter.kv.set(TASK_KEY,JSON.stringify(tasks));status('Синхронизировано с Puter')}catch(e){status('Сохранено локально');say('Облачное сохранение не удалось')}}renderTasks()}
+ function renderTasks(){
+  const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+  $('total').textContent=total;$('done').textContent=done;$('pct').textContent=pct+'%';$('bar').style.width=pct+'%';
+  $('remaining').textContent=total===0?'Пока нет задач':total-done?`${total-done} ${total-done===1?'задача осталась':total-done<5?'задачи осталось':'задач осталось'}`:'Все задачи выполнены!';
+  let list=tasks.filter(t=>filter==='all'||(filter==='active'?!t.done:t.done));const sort=$('sort').value;
+  if(sort==='due')list.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));else if(sort==='priority'){const r={high:0,medium:1,low:2};list.sort((a,b)=>r[a.priority]-r[b.priority])}else list.sort((a,b)=>b.created-a.created);
+  $('taskList').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}" data-id="${escapeHTML(t.id)}"><input class="check" type="checkbox" ${t.done?'checked':''} aria-label="Выполнено"><div class="taskmain"><div class="tasktitle">${escapeHTML(t.title)}</div><div class="meta"><span class="tag ${t.priority}">${({high:'Высокий',medium:'Средний',low:'Низкий'})[t.priority]||'Средний'} приоритет</span> ${t.due?'· '+escapeHTML(new Date(t.due+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})):''}</div></div><button class="iconbtn edit" aria-label="Изменить">✎</button><button class="iconbtn delete" aria-label="Удалить">×</button></div>`).join(''):'<div class="empty">Здесь пока пусто. Добавь первую задачу выше.</div>';
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+ }
+ $('taskForm').addEventListener('submit',async e=>{e.preventDefault();const title=$('taskName').value.trim();if(!title)return;tasks.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,priority:$('priority').value,due:$('due').value,done:false,created:Date.now()});$('taskName').value='';$('due').value='';await saveTasks()});
+ $('taskList').addEventListener('change',async e=>{if(!e.target.matches('.check'))return;const t=tasks.find(x=>x.id===e.target.closest('.task').dataset.id);if(t){t.done=e.target.checked;await saveTasks()}});
+ $('taskList').addEventListener('click',async e=>{const row=e.target.closest('.task');if(!row)return;const t=tasks.find(x=>x.id===row.dataset.id);if(!t)return;if(e.target.closest('.delete')){tasks=tasks.filter(x=>x.id!==t.id);await saveTasks()}if(e.target.closest('.edit')){const v=prompt('Изменить задачу',t.title);if(v===null)return;if(!v.trim())return say('Название не может быть пустым');t.title=v.trim().slice(0,140);await saveTasks()}});
+ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderTasks()}));$('sort').addEventListener('change',renderTasks);
+ $('clearDone').addEventListener('click',async()=>{tasks=tasks.filter(t=>!t.done);await saveTasks();say('Выполненные задачи удалены')});
+ async function connect(){if(!hasPuter())throw new Error('Puter.js не загрузился. Проверь интернет и обнови страницу.');if(!await puter.auth.isSignedIn())await puter.auth.signIn();signedIn=await puter.auth.isSignedIn();if(!signedIn)throw new Error('Вход в Puter не завершён');$('authBtn').textContent='Выйти';status('Puter подключён');try{const cloud=await puter.kv.get(TASK_KEY);if(cloud){const parsed=JSON.parse(cloud);if(Array.isArray(parsed))tasks=parsed;localSave();renderTasks()}else await puter.kv.set(TASK_KEY,JSON.stringify(tasks))}catch(e){console.warn(e)}say('Puter подключён');}
+ $('authBtn').addEventListener('click',async()=>{try{if(signedIn){await puter.auth.signOut();signedIn=false;$('authBtn').textContent='Войти в Puter';status('Локальный режим');say('Вы вышли из Puter')}else await connect()}catch(e){console.error(e);say(e.message||'Не удалось подключиться')}});
+ function modelId(m){return m.puterId||m.id}
+ function modelLabel(m){return m.name||m.id}
+ async function loadModels(){
+  if(!hasPuter())return say('Puter.js ещё не загрузился');
+  $('modelGrid').innerHTML='<div class="empty">Загружаем каталог моделей...</div>';$('modelCount').textContent='Загрузка...';
+  try{
+   const [m,p]=await Promise.all([puter.ai.listModels(),puter.ai.listModelProviders()]);
+   models=Array.isArray(m)?m:[];providers=Array.isArray(p)?p:[];
+   const opts=[...new Set(models.map(x=>x.provider).filter(Boolean))].sort();
+   $('providerFilter').innerHTML='<option value="">Все провайдеры</option>'+opts.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join('');
+   if(!selectedModel&&models.length)selectedModel=modelId(models[0]);
+   populateChatModels();renderModels();$('modelCount').textContent=`Найдено моделей: ${models.length}`;
+  }catch(e){console.error(e);$('modelGrid').innerHTML=`<div class="empty">Не удалось загрузить каталог: ${escapeHTML(e.message||e)}. Попробуй подключить Puter и обновить страницу.</div>`;$('modelCount').textContent='Ошибка загрузки'}
+ }
+ function renderModels(){
+  const q=$('modelSearch').value.toLowerCase(),prov=$('providerFilter').value;
+  const list=models.filter(m=>(!prov||m.provider===prov)&&(`${m.id} ${m.name||''} ${m.provider||''}`).toLowerCase().includes(q));
+  $('modelGrid').innerHTML=list.length?list.map(m=>`<div class="model ${modelId(m)===selectedModel?'selected':''}" data-model="${escapeHTML(modelId(m))}"><strong>${escapeHTML(modelLabel(m))}</strong><small>${escapeHTML(m.provider||'Provider не указан')} · ${escapeHTML(m.id)}</small><div>${m.context?`<span class="pill">Контекст ${Number(m.context).toLocaleString('ru-RU')}</span>`:''}${m.cost?`<span class="pill">Стоимость указана в каталоге</span>`:''}</div></div>`).join(''):'<div class="empty">Ничего не найдено.</div>';
+ }
+ function populateChatModels(){
+  $('chatModel').innerHTML=models.map(m=>`<option value="${escapeHTML(modelId(m))}">${escapeHTML(modelLabel(m))} · ${escapeHTML(m.provider||'')}</option>`).join('');
+  if(selectedModel)$('chatModel').value=selectedModel;
+ }
+ $('modelGrid').addEventListener('click',e=>{const card=e.target.closest('.model');if(!card)return;selectedModel=card.dataset.model;populateChatModels();renderModels();say('Модель выбрана для чата')});
+ $('modelSearch').addEventListener('input',renderModels);$('providerFilter').addEventListener('change',renderModels);$('refreshModels').addEventListener('click',loadModels);
+ $('chatModel').addEventListener('change',()=>selectedModel=$('chatModel').value);
+ function addMessage(role,text){const empty=$('messages').querySelector('.empty');if(empty)empty.remove();const d=document.createElement('div');d.className='msg '+(role==='user'?'user':'ai');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'ВЫ':'ОРБИТА AI';const body=document.createElement('div');body.textContent=text;d.append(who,body);$('messages').append(d);$('messages').scrollTop=$('messages').scrollHeight;return body}
+ function extractText(r){if(typeof r==='string')return r;const c=r?.message?.content??r?.content??r?.text??r?.response;if(Array.isArray(c))return c.map(x=>x.text||'').join('\n');return typeof c==='string'?c:JSON.stringify(r)}
+ $('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();const text=$('chatInput').value.trim();if(!text||busy)return;if(!hasPuter())return say('Puter.js не загрузился');if(!signedIn){try{await connect()}catch(err){return say(err.message||'Сначала подключи Puter')}}
+  if(!models.length)await loadModels();const model=$('chatModel').value||selectedModel;if(!model)return say('Сначала выбери модель');
+  $('chatInput').value='';addMessage('user',text);chatHistory.push({role:'user',content:text});busy=true;$('sendBtn').disabled=true;const pending=addMessage('assistant','Думаю...');
+  try{
+   const msgs=[];const sys=$('systemPrompt').value.trim();if(sys)msgs.push({role:'system',content:sys});msgs.push(...chatHistory);
+   const response=await puter.ai.chat(msgs,false,{model});const answer=extractText(response);pending.textContent=answer;chatHistory.push({role:'assistant',content:answer});
+  }catch(err){pending.textContent='Ошибка: '+(err.message||String(err));chatHistory.pop();console.error(err)}
+  finally{busy=false;$('sendBtn').disabled=false}
+ });
+ $('clearChat').addEventListener('click',()=>{chatHistory=[];$('messages').innerHTML='<div class="empty">Диалог очищен. Напиши новое сообщение.</div>'});
+ $('generateBtn').addEventListener('click',async()=>{
+  const prompt=$('imagePrompt').value.trim();if(!prompt)return say('Сначала опиши изображение');if(!hasPuter())return say('Puter.js не загрузился');
+  if(!signedIn){try{await connect()}catch(e){return say(e.message||'Сначала подключи Puter')}}
+  const btn=$('generateBtn');btn.disabled=true;btn.textContent='Создаю...';$('imageResult').innerHTML='<div class="image-placeholder">Модель создаёт изображение. Это может занять некоторое время...</div>';
+  try{
+   const model=$('imageModel').value,ratio=$('imageRatio').value;
+   const opts={ratio:{w:Number(ratio.split(':')[0]),h:Number(ratio.split(':')[1])}};
+   if(model)opts.model=model;
+   const img=await puter.ai.txt2img(prompt,opts);img.alt=prompt;img.style.cssText='max-width:100%;max-height:650px;border-radius:14px;border:1px solid var(--line);display:block';
+   $('imageResult').replaceChildren(img);
+  }catch(e){console.error(e);$('imageResult').innerHTML=`<div class="notice error">Не удалось создать изображение: ${escapeHTML(e.message||e)}. Проверь доступность модели и настройки Puter.</div>`}
+  finally{btn.disabled=false;btn.textContent='✧ Создать'}
+ });
+ $('today').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+ try{tasks=JSON.parse(localStorage.getItem(TASK_KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch(e){tasks=[]}renderTasks();
+ // Detect an existing Puter session without forcing sign-in.
+ (async()=>{try{if(hasPuter()&&await puter.auth.isSignedIn()){signedIn=true;$('authBtn').textContent='Выйти';status('Puter подключён');const cloud=await puter.kv.get(TASK_KEY);if(cloud){const a=JSON.parse(cloud);if(Array.isArray(a))tasks=a;localSave();renderTasks()}}}catch(e){console.warn(e)}})();
+})();
+</script>
+</body>
+</html>
