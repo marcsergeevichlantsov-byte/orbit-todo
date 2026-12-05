@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>Орбита — Список дел</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#10131d;--panel:#191e2b;--panel2:#202738;--line:#2b3447;--text:#f2f5fc;--muted:#929db2;--accent:#9b8cff;--green:#73d6b1;--red:#ff7f91}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#252044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(920px,calc(100% - 32px));margin:42px auto 70px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a99aff,#6d61db);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 26px #8c7bff35}.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}
+    .account{display:flex;align-items:center;gap:10px}.status{font-size:12px;color:var(--muted)}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650;transition:.18s}.btn:hover{border-color:#7770bd;transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171329}.btn.small{padding:7px 10px;font-size:12px}
+    .intro{margin-bottom:22px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.intro h2{font-size:clamp(28px,5vw,39px);letter-spacing:-1.4px;margin:5px 0}.intro p{margin:0;color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat{background:#191e2bd9;border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:3px;letter-spacing:-.7px}.progress-wrap{height:5px;background:#30384a;border-radius:20px;margin-top:10px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .25s}
+    .panel{background:#191e2bf2;border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 18px 55px #0002}.add-form{display:grid;grid-template-columns:1fr 130px 145px auto;gap:9px}.field{width:100%;min-width:0;background:#111622;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 13px;outline:none}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9b8cff20}.field::placeholder{color:#778197}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}.filters{display:flex;gap:5px;background:#171c28;padding:4px;border-radius:12px}.filter{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:9px;font-size:13px}.filter.active{background:#34304f;color:#e5e0ff}.sort{max-width:150px;padding:8px 10px;font-size:12px}
+    .task-list{display:flex;flex-direction:column;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#141a26;border:1px solid #293247;border-radius:13px;min-width:0}.task:hover{border-color:#4b5270}.check{appearance:none;flex:none;width:20px;height:20px;border:1.5px solid #68738a;border-radius:7px;display:grid;place-items:center;margin:0;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:"✓";font-size:14px;color:#10231e;font-weight:900}.task-main{flex:1;min-width:0}.task-title{font-weight:600;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:#7f899d}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font-size:11px}.tag{padding:2px 7px;border-radius:20px;background:#282f40}.tag.high{color:#ff9daa;background:#492936}.tag.medium{color:#f4c77c;background:#443a2b}.tag.low{color:#83d9bb;background:#203d39}.task-actions{display:flex;gap:5px}.icon-btn{width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:#8994a9}.icon-btn:hover{background:#293247;color:white}.empty{text-align:center;padding:42px 12px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;color:var(--muted);font-size:12px}.link{color:#b6aaff;text-decoration:none}.link:hover{text-decoration:underline}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#252d3e;border:1px solid #46516a;padding:10px 15px;border-radius:12px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:680px){.shell{margin-top:24px}.add-form{grid-template-columns:1fr 1fr}.add-form .task-input{grid-column:1/-1}.add-form button{grid-column:1/-1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:14px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.filter{flex:1}.account .status{display:none}}
+    @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">✦</div><div><h1>Орбита</h1><p>Все задачи — в одном месте</p></div></div>
+      <div class="account"><span class="status" id="syncStatus">Локальный режим</span><button class="btn small" id="accountBtn">Подключить Puter</button></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow" id="todayLabel">ВАШ ДЕНЬ</div>
+      <h2>Освободите время для <span style="color:var(--accent)">главного.</span></h2>
+      <p>Каждый день — маленький шаг к большой цели.</p>
+    </section>
+
+    <section class="stats" aria-label="Статистика задач">
+      <div class="stat"><span>Всего задач</span><strong id="totalCount">0</strong></div>
+      <div class="stat"><span>Выполнено</span><strong id="doneCount">0</strong></div>
+      <div class="stat"><span>Прогресс</span><strong id="progressText">0%</strong><div class="progress-wrap"><div class="progress" id="progressBar"></div></div></div>
+    </section>
+
+    <section class="panel">
+      <form class="add-form" id="addForm">
+        <input class="field task-input" id="taskInput" maxlength="140" placeholder="Что нужно сделать?" aria-label="Название задачи" required>
+        <select class="field" id="priorityInput" aria-label="Приоритет"><option value="medium">Средний</option><option value="high">Высокий</option><option value="low">Низкий</option></select>
+        <input class="field" id="dateInput" type="date" aria-label="Срок выполнения">
+        <button class="btn primary" type="submit">＋ Добавить</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="active">Активные</button>
+          <button class="filter" data-filter="completed">Выполнено</button>
+        </div>
+        <select class="field sort" id="sortSelect" aria-label="Сортировка задач"><option value="created">Сначала новые</option><option value="due">Срок выполнения</option><option value="priority">Приоритет</option></select>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+      <div class="foot"><span id="remainingText">Пока нет задач</span><button class="btn small" id="clearDone">Удалить выполненные</button></div>
+    </section>
+    <footer style="text-align:center;margin-top:24px;color:var(--muted);font-size:11px">Your list is saved on this device. Подключить Puter to sync it to your cloud account.<br><a class="link" href="https://developer.puter.com" target="_blank" rel="noopener">Работает на Puter</a></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const KEY = 'orbit_todo_tasks_v1';
+  let tasks = [];
+  let filter = 'all';
+  let signedIn = false;
+  let busy = false;
+  const $ = id => document.getElementById(id);
+  const localLoad = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const localSave = () => localStorage.setItem(KEY, JSON.stringify(tasks));
+  const say = msg => { const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2100); };
+  const setStatus = msg => $('syncStatus').textContent = msg;
+  const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateLabel = value => value ? new Date(value+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}) : '';
+  const save = async () => {
+    localSave();
+    if (signedIn && window.puter) {
+      try { await puter.kv.set(KEY, JSON.stringify(tasks)); setStatus('Синхронизировано с Puter'); }
+      catch(e) { setStatus('Ошибка синхронизации'); console.error(e); say('Сохранено на устройстве, но облачная синхронизация не удалась.'); }
+    } else setStatus('Сохранено на устройстве');
+    render();
+  };
+  const sortedTasks = () => {
+    let list = tasks.filter(t => filter==='all' || (filter==='active' ? !t.done : t.done));
+    const mode=$('sortSelect').value;
+    if(mode==='due') list.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+    if(mode==='priority') { const rank={high:0,medium:1,low:2}; list.sort((a,b)=>rank[a.priority]-rank[b.priority]); }
+    if(mode==='created') list.sort((a,b)=>b.created-a.created);
+    return list;
+  };
+  const render = () => {
+    const done=tasks.filter(t=>t.done).length, total=tasks.length, pct=total?Math.round(done/total*100):0;
+    $('totalCount').textContent=total; $('doneCount').textContent=done; $('progressText').textContent=pct+'%'; $('progressBar').style.width=pct+'%';
+    $('remainingText').textContent=total-done ? `${total-done} ${total-done===1?'задача осталась':(total-done>=2 && total-done<=4?'задачи осталось':'задач осталось')}` : total ? 'Все задачи выполнены — отличная работа!' : 'Пока нет задач';
+    const list=sortedTasks();
+    $('taskList').innerHTML=list.length ? list.map(t=>`
+      <article class="task ${t.done?'done':''}" data-id="${t.id}">
+        <input class="check" type="checkbox" aria-label="Отметить выполнение" ${t.done?'checked':''}>
+        <div class="task-main"><div class="task-title">${escapeHTML(t.title)}</div><div class="meta"><span class="tag ${t.priority}">${({high:'Высокий',medium:'Средний',low:'Низкий'})[t.priority]} приоритет</span>${t.due?`<span>◷ ${dateLabel(t.due)}</span>`:''}</div></div>
+        <div class="task-actions"><button class="icon-btn edit" aria-label="Изменить задачу" title="Edit">✎</button><button class="icon-btn delete" aria-label="Удалить задачу" title="Delete">×</button></div>
+      </article>`).join('') : `<div class="empty"><b>${filter==='completed'?'Нет выполненных задач':filter==='active'?'Активных задач нет':'Список пока пуст'}</b>${filter==='all'?'Добавьте первую задачу выше.':'Выберите другой фильтр или добавьте задачу.'}</div>`;
+    document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  };
+  $('addForm').addEventListener('submit', async e => {
+    e.preventDefault(); const title=$('taskInput').value.trim(); if(!title)return;
+    tasks.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,priority:$('priorityInput').value,due:$('dateInput').value,done:false,created:Date.now()});
+    $('taskInput').value=''; $('dateInput').value=''; await save(); $('taskInput').focus();
+  });
+  $('taskList').addEventListener('click', async e => {
+    const row=e.target.closest('.task'); if(!row)return; const task=tasks.find(t=>t.id===row.dataset.id); if(!task)return;
+    if(e.target.classList.contains('delete')) { tasks=tasks.filter(t=>t.id!==task.id); await save(); say('Задача удалена'); }
+    if(e.target.classList.contains('edit')) {
+      const title=prompt('Изменить задачу',task.title); if(title===null)return;
+      const clean=title.trim(); if(!clean){say('Название задачи cannot be empty');return;}
+      task.title=clean.slice(0,140); await save();
+    }
+  });
+  $('taskList').addEventListener('change', async e => {
+    if(!e.target.classList.contains('check'))return;
+    const row=e.target.closest('.task'), task=tasks.find(t=>t.id===row.dataset.id); if(task){task.done=e.target.checked;await save();}
+  });
+  document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));
+  $('sortSelect').addEventListener('change',render);
+  $('clearDone').addEventListener('click',async()=>{const n=tasks.filter(t=>t.done).length;if(!n){say('Нет выполненных задач to clear');return;}tasks=tasks.filter(t=>!t.done);await save();say('Выполнено tasks cleared');});
+  async function connect() {
+    if(busy)return; busy=true; $('accountBtn').disabled=true;
+    try {
+      if(!window.puter){throw new Error('Не удалось загрузить Puter.js. Проверьте подключение к интернету.');}
+      if(!await puter.auth.isSignedIn()) await puter.auth.signIn();
+      signedIn=await puter.auth.isSignedIn();
+      if(signedIn){
+        const cloud=await puter.kv.get(KEY);
+        if(cloud){try{const parsed=JSON.parse(cloud);if(Array.isArray(parsed))tasks=parsed;}catch(e){console.warn('Could not parse cloud tasks',e);}}
+        else await puter.kv.set(KEY,JSON.stringify(tasks));
+        localSave(); $('accountBtn').textContent='Отключить'; setStatus('Синхронизировано с Puter'); say('Синхронизация с Puter подключена'); render();
+      }
+    } catch(e){console.error(e);say(e.message||'Не удалось подключиться к Puter');setStatus('Локальный режим');}
+    finally {busy=false;$('accountBtn').disabled=false;}
+  }
+  $('accountBtn').addEventListener('click',async()=>{
+    if(signedIn){try{await puter.auth.signOut();}catch(e){console.error(e);}signedIn=false;$('accountBtn').textContent='Подключить Puter';setStatus('Сохранено на устройстве');say('Отключено от Puter');}
+    else await connect();
+  });
+  $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+  tasks=localLoad(); render(); setStatus('Сохранено на устройстве');
+  // If a Puter session already exists, offer cloud sync automatically.
+  (async()=>{try{if(window.puter && await puter.auth.isSignedIn()){signedIn=true;$('accountBtn').textContent='Отключить';const cloud=await puter.kv.get(KEY);if(cloud){const parsed=JSON.parse(cloud);if(Array.isArray(parsed))tasks=parsed;}else await puter.kv.set(KEY,JSON.stringify(tasks));localSave();setStatus('Синхронизировано с Puter');render();}}catch(e){console.warn('Puter auto-sync unavailable',e);}})();
+})();
+</script>
+</body>
+</html>
